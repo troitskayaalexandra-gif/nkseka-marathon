@@ -1,0 +1,290 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.nkm{--bg:#EDE4D6;--ink:#2E2521;--card:#F6F0E7;--line:#E3D6C3;--mut:#5A4D44;--red:#A00709;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.nkm *{box-sizing:border-box;min-width:0}
+.nkm a{color:var(--red)}
+.nkm p{margin:0 0 12px}
+.nkm h1,.nkm h2,.nkm h3{margin:0;line-height:1.1;font-family:Manrope,sans-serif;color:var(--ink)}
+.nkm h1{font-size:clamp(34px,8vw,52px);font-weight:800}
+.nkm h2{font-size:clamp(28px,6vw,40px);font-weight:800}
+.nkm h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.nkm-w{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+.nkm-hero{padding-top:40px;padding-bottom:16px}
+.nkm-kick{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.nkm-tri{display:block;width:100%;max-width:500px;margin:20px auto 0;height:auto}
+.nkm-frame{background:var(--red);color:#fff;border-radius:10px;padding:14px 18px;font-weight:600;margin:16px 0 0}
+.nkm-frame:empty{display:none}
+.nkm-nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
+.nkm-nav .nkm-w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nkm-nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.nkm-sec{padding-top:36px;padding-bottom:8px;scroll-margin-top:64px}
+.nkm-dh{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.nkm-num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.nkm-date{color:var(--mut);font-size:14px;font-weight:600}
+.nkm-intro{font-size:17px;margin:12px 0 18px}
+.nkm-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 14px}
+.nkm-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:6px}
+.nkm-note{font-size:14px;color:var(--mut)}
+.nkm-trk{display:grid;gap:4px;margin-top:12px}
+.nkm-t{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.nkm-t span:last-child{color:var(--mut);font-weight:400;white-space:nowrap}
+.nkm audio{width:100%;height:44px}
+.nkm ol{margin:8px 0 0;padding-left:22px}.nkm li{margin-bottom:6px}
+.nkm details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.nkm summary{cursor:pointer;font-weight:600;color:var(--red);min-height:32px}
+.nkm-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.nkm-deck button{aspect-ratio:3/4.4;border-radius:10px;border:1px solid var(--line);background:var(--red);color:#fff;font:800 clamp(28px,8vw,40px) Manrope,sans-serif;cursor:pointer;position:relative;padding:0}
+.nkm-deck button::after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(255,255,255,.45);border-radius:6px}
+.nkm-deck button[aria-pressed=true]{background:var(--ink)}
+.nkm-ans{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.nkm-ans h4{font-size:22px;font-weight:800;margin:0 0 8px}
+.nkm-fig img,.nkm-fig video{display:block;width:100%;height:auto;border-radius:8px;background:var(--line)}
+.nkm-fig{margin:12px 0}
+.nkm-words{display:grid;gap:10px;margin-top:10px}
+.nkm-words b{display:block;font-weight:800;color:var(--red)}
+.nkm-gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:12px}
+.nkm-gal img{flex:none;width:min(78%,300px);height:auto;scroll-snap-align:start;border-radius:8px;border:1px solid var(--line)}
+.nkm-row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}
+.nkm-row button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Manrope,sans-serif;cursor:pointer}
+.nkm-btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:8px;margin:6px 8px 0 0;text-align:center}
+.nkm-btn.nkm-light{background:#fff;color:var(--red)!important}
+.nkm-ban{background:var(--ink);color:#EDE4D6;border-radius:12px;padding:22px;margin:6px 0 18px}
+.nkm-ban h3{color:#fff;font-size:22px}
+.nkm-ban .nkm-tags{font-size:13px;font-weight:600;color:#E8908F;margin-bottom:8px}
+.nkm-ban p{color:#EDE4D6}
+.nkm-ban .nkm-st{font-weight:600;color:#fff}
+.nkm-slot:empty{display:none}
+.nkm-cta{background:var(--red);color:#fff;border-radius:12px;padding:24px;margin:8px 0 40px}
+.nkm-cta h2{color:#fff}.nkm-cta p{color:#fff}
+.nkm-don{text-align:left}
+.nkm-don[hidden]{display:none}
+.nkm-dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.nkm-dgrid .nkm-btn{margin:0;padding:13px 10px;font-size:15px;display:flex;align-items:center;justify-content:center;min-height:52px}
+</style>
+
+<div class="nkm">
+<header class="nkm-w nkm-hero">
+  <div class="nkm-kick">Бесплатный марафон NKSEKA · 6, 7 и 8 декабря</div>
+  <h1>Любовный треугольник</h1>
+  <svg class="nkm-tri" viewBox="0 0 520 380" role="img" aria-label="Треугольник любви: обязательства, близость, страсть">
+<polygon points="260,46 70,318 450,318" fill="none" stroke="#E3D6C3" stroke-width="18" stroke-linejoin="round"/>
+<polygon points="260,46 70,318 450,318" fill="none" stroke="#A00709" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="260" y="226" text-anchor="middle" font-size="17" font-weight="600" fill="#5A4D44" font-family="Manrope,sans-serif">любовь</text>
+<a href="#nkm-day1"><circle cx="260" cy="46" r="30" fill="#A00709"/><text x="260" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">1</text><text x="300" y="34" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Обязательства</text></a>
+<a href="#nkm-day2"><circle cx="70" cy="318" r="30" fill="#A00709"/><text x="70" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">2</text><text x="70" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Близость</text></a>
+<a href="#nkm-day3"><circle cx="450" cy="318" r="30" fill="#A00709"/><text x="450" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">3</text><text x="450" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Страсть</text></a>
+</svg>
+  <div class="nkm-frame" id="nkm-frame"></div>
+</header>
+<nav class="nkm-nav" aria-label="Разделы"><div class="nkm-w">
+  <a href="#nkm-start">Старт</a><a href="#nkm-day1">День 1</a><a href="#nkm-day2">День 2</a><a href="#nkm-day3">День 3</a><a href="#nkm-guide">Гайд</a><a href="#nkm-next">Что дальше</a>
+</div></nav>
+
+<section class="nkm-w nkm-sec" id="nkm-start">
+  <div class="nkm-card">
+    <p>Мои дорогие, привет!<br>Я Ксения, NKSEKA, и я так рада видеть вас здесь</p>
+<p>Добро пожаловать на бесплатный марафон «Любовный треугольник»!</p>
+<p>Три дня мы будем разбираться, из чего на самом деле состоит любовь и почему одни отношения живут годами, а другие распадаются, хотя «всё было хорошо».</p>
+<p>В основе - треугольник любви психолога Роберта Стернберга. Но мы пойдём глубже: через тело, душу и дух. Поговорим про кармические браки, близнецовые пламена и родственные души….<br>И конечно про Божественные союзы</p>
+  </div>
+  <div class="nkm-card">
+    <h3>Что нас ждёт</h3>
+    <p>День 1 - Обязательства. Убивает ли бытовуха любовь? Кармические браки: что держит нас там, где уже нет жизни. Патриархальные браки против божественных союзов?</p><p>День 2 - Близость. Родственная душа: почему с одним можно молчать часами, а с другим одиноко даже вдвоём</p><p>День 3 - Страсть. Близнецовое пламя: влечение или зависимость? Что происходит с сексом с годами в паре? Как лучше поддерживать флирт, страсть в паре?</p>
+    <p>Божественные союзы - эзотерическая сказка или возможность нового времени?</p>
+    <p style="margin:0">Каждый день от меня будут аудио подкасты, небольшие задания и пища для исследования</p>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Тест</span>
+    <h3>Какая у тебя любовь?</h3>
+    <p class="nkm-note">Для тех, кто его не проходил</p>
+    <p style="margin:0"><a href="https://nkseka.org/test" target="_blank">nkseka.org/test</a></p>
+  </div>
+</section>
+
+<section class="nkm-w nkm-sec" id="nkm-day1">
+  <div class="nkm-dh"><div class="nkm-num">1</div><div><div class="nkm-date">6 декабря</div><h2>Обязательства</h2></div></div>
+  <p class="nkm-intro">Убивает ли бытовуха любовь? Кармические браки: что держит нас там, где уже нет жизни. Патриархальные браки против божественных союзов?</p>
+  <div class="nkm-card">
+    <span class="nkm-tag">А теперь давайте знакомиться</span>
+    <p>В 1956 году философ Эрих Фромм написал книгу «Искусство любить». Его главная мысль: любви нужно учиться, как музыке или танцу. А мы почему-то ждём, что она «просто случится».</p>
+    <p style="margin:0">Ответь для себя:</p>
+    <ol><li>Как тебя зовут и откуда ты</li><li>Ты сейчас в отношениях, в браке или свободна?</li><li>Закончи фразу: «Для меня любовь - это…»</li></ol>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Подкаст</span>
+    <h3>Обязательства - признаки зрелой любви</h3>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 1</span><span>14:45</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d1-1.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 2</span><span>4:04</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d1-2.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 3</span><span>0:56</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d1-3.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 4</span><span>3:02</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d1-4.mp3"></audio></div>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Вопрос</span>
+    <p>Чувствуешь ли ты что можешь опереться на мужчину? Доступен ли тебе такой опыт - сильная ты + сильный партнер?<br>Или есть ощущение или понимание, что мужчины сейчас слабые/небезопасные/жадные ?</p>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Мои влажные мемуары</span>
+    <p>Когда-то в моём списке 100 желаний было такое: хочу, чтобы мой мужчина дал мне свою банковскую карточку и я могла оплачивать ею всё, что захочется.</p><p>Так вот, желание исполнилось. Но с дефектом от Вселенной: карточку мужчина мне дал, но без денег</p>
+    <details><summary>Читать дальше</summary><p>Ведь я не просила денег. Я попросила карточку на всякий случай, потому что летела в РФ (а мужчина из РФ).</p><p>Карточка мне не пригодилась, пополнять её смысла не было. Я СПРАВИЛАСЬ САМА.</p><p>Вот это «Я САМА» у меня в крови, в ДНК. Как мои татуировки - не сотрёшь.))</p><p>С одной стороны: ну справилась же? Всё хорошо? А с другой стороны - мои желания и мои чувства.</p><p>Все мы научились справляться. Никто никому ничего не должен. И спасибо, что рядом есть человек, который подстрахует.</p><p>Но я так устала создавать этот сценарий. Ведь на самом деле я хотела ему сказать: в следующий раз положи на неё денег. Потому что мне будет приятно расплачиваться ею за ужин и чувствовать к тебе благодарность и гордость - какой ты щедрый мужчина! Я не хочу партнёра «на случай, если сама не справлюсь и окажусь в нужде». Я хочу партнёра, готового быть сопричастным к радостям жизни. Партнёра, который разделяет со мной настоящее, а не подстраховывает когда-нибудь в будущем.</p><p>Но я промолчала… потому что Я САМААААА СПРАВИЛАСЬ ЖЕ.</p><p>Дело не в сумме. Даже 5 тысяч - это уже реальное проявление любви в материи. Не просто слова, не просто возможность или перспектива «на всякий случай». А конкретное действие.</p><p>Мы живём в мире, где материя придумана как форма выражения чувств.
+Переживаешь, что болеет, - три апельсина лучше сообщения «выздоравливай».
+Скучаешь - вырази это букетом цветов.</p><p>Нас в принципе не учили партнёрству. Не учили разделять радость и участвовать в жизни друг друга. Как двум самодостаточным людям сделать жизнь ещё изобильнее - этому мы только учимся.</p><p>Да, многие женщины сейчас зарабатывают САМИ. И мужчинам стала непонятна их роль. То ли быть на подхвате. То ли вообще не лезть - она же сама справляется. То ли расслабиться и пристроиться к её деньгам - у неё это вон лучше получается. То ли взять на себя роль чувственного, отвечающего за телесную близость и эмоции в паре, а женщине оставить быт, детей и деньги. А на выходе получаем перекос в ответственности, заебанную жену и в край охуевшего мужика *простите, не удержалась.</p><p>Я уже слышу: «А ты мне чтоооо можешь дать как женщина?» Кастрировать могу.</p><p>Мы, женщины, с этим хорошо справляемся. Наша всеобщая мантра «Ой, я сама» легко обрезает слабому мужчине потенцию. И вот он уже визжит, как пацан, с пеной у рта доказывая, что салат ты должна оплатить сама, а он и так достойный муЩщиииинааа.</p><p>А вот если бы в ответ на наше «я сама» мы слышали что-то вроде: «Ты что, думаешь, я не способен заплатить за женщину? Не позорь меня. Давай закажи кроме салата ещё стейк, нам через неделю на море лететь - набирайся сил»… И не из манипуляции «сейчас поиграю в мужика, а она мне за еду даст». А по-настоящему - из своей мужской потенции. Из того самого достоинства, щедрости духа, способности добиваться и играть в эту жизнь по-крупному. Из своей силы, а не из жадности и мелочности…</p><p>Продолжение следует.</p></details>
+  </div>
+  <div class="nkm-slot" data-slot="day1"></div>
+</section>
+
+<section class="nkm-w nkm-sec" id="nkm-day2">
+  <div class="nkm-dh"><div class="nkm-num">2</div><div><div class="nkm-date">7 декабря</div><h2>Близость</h2></div></div>
+  <p class="nkm-intro">Родственная душа: почему с одним можно молчать часами, а с другим одиноко даже вдвоём</p>
+  <div class="nkm-card">
+    <span class="nkm-tag">Подкаст</span>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 1</span><span>12:13</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d2-1.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 2</span><span>6:16</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d2-2.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 3</span><span>7:43</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d2-3.mp3"></audio></div>
+    <p class="nkm-note" style="margin:12px 0 0">Прошу прослушать с открытым сердцем)</p>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 4</span><span>5:48</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d2-4.mp3"></audio></div>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Задание для вас</span>
+    <h3>Выбери карту - подсказку</h3>
+    <p>Вопрос перед тем как ты выберешь карту такой: что мне сделать, чтобы выйти на новый уровень зрелой любви? А на что сегодня мне обратить внимание, какие действия улучшат отношения с мужчиной?</p>
+    <p class="nkm-note" style="margin:0">Девочки, я сейчас буду давать отдельную трактовку карт. Из Ченнелинга. Можете прослушать свои карты</p>
+    <div class="nkm-deck" id="nkm-deck"></div>
+    <div class="nkm-ans" id="nkm-ans" hidden></div>
+  </div>
+  <div class="nkm-slot" data-slot="day2"></div>
+</section>
+
+<section class="nkm-w nkm-sec" id="nkm-day3">
+  <div class="nkm-dh"><div class="nkm-num">3</div><div><div class="nkm-date">8 декабря</div><h2>Страсть</h2></div></div>
+  <p class="nkm-intro">Близнецовое пламя: влечение или зависимость? Что происходит с сексом с годами в паре? Как лучше поддерживать флирт, страсть в паре?</p>
+  <div class="nkm-card">
+    <span class="nkm-tag">Подкаст</span>
+    <p>Близость<br>Страсть<br>Обязательства</p>
+<p>Портит ли бытовка секс<br>Куда уходит страсть<br>Хочу чувствовать себя желанной и сексуальной</p>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 1</span><span>10:39</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d3-1.mp3"></audio></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Часть 2</span><span>4:34</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d3-2.mp3"></audio></div>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Подкаст</span>
+    <p style="margin:0">Теперь про мужчин и их холодную закрытость про то как им бывает стыдно</p>
+    <div class="nkm-trk"><div class="nkm-t"><span>Слушать</span><span>11:19</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d3-3.mp3"></audio></div>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Подкаст</span>
+    <h3>Архетипы</h3>
+    <div class="nkm-fig"><img src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/img/archetypes.jpg" alt="Архетипы" loading="lazy" width="1000" height="1276"></div>
+    <div class="nkm-trk"><div class="nkm-t"><span>Слушать</span><span>11:16</span></div><audio controls preload="none" src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/audio/d3-4.mp3"></audio></div>
+  </div>
+  <div class="nkm-card">
+    <span class="nkm-tag">Задание</span>
+    <div class="nkm-fig"><video controls preload="metadata" playsinline src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/video/kokon.mp4"></video></div>
+    <div class="nkm-words" id="nkm-words"></div>
+  </div>
+  <div class="nkm-card">
+    <p>Девочки, второй этап<br>1. Нарисуйте своему кокону крылья.<br>2. От каждого слова проведите лучик за пределы кокона.<br>3. На конце лучика, в крыле, напишите антагонист: какой вы становитесь, когда это качество трансформируется.<br>Слова на картинке - пример. Не списывайте, ищите свои: те, от которых внутри теплеет.</p>
+    <div class="nkm-fig"><img src="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/img/butterfly.jpg" alt="Пример: кокон и крылья" loading="lazy" width="1200" height="900"></div>
+  </div>
+  <div class="nkm-card">
+    <p>И самое главное:<br>Девочки, третий этап: намерение<br>Посмотрите на свои крылья и выберите одно качество. Не самое красивое, а то, от которого внутри: «ох, вот этого мне сейчас не хватает». Можно два, но не больше. Обведите его и поставьте намерение на 21 день или 40 дней - взращивать это состояние в себе!</p>
+  </div>
+  <div class="nkm-slot" data-slot="day3"></div>
+</section>
+
+<section class="nkm-w nkm-sec nkm-don" id="nkm-donate" hidden>
+  <div class="nkm-card">
+    <h3>Поблагодарить Ксению</h3>
+    <p>Марафон бесплатный. Если хочешь поблагодарить Ксению, можно оставить донат на любую сумму. Сейчас или после того, как пройдёшь марафон.</p>
+    <p style="margin:0 0 4px;font-weight:600">Откуда ты платишь?</p>
+    <div class="nkm-dgrid">
+    <a class="nkm-btn" id="nkm-don-kaspi" href="#" target="_blank">Казахстан · Kaspi</a>
+    <a class="nkm-btn" id="nkm-don-rub" href="#" target="_blank">Россия · рубли</a>
+    <a class="nkm-btn" id="nkm-don-eur" href="#" target="_blank">Европа · евро</a>
+    <a class="nkm-btn" id="nkm-don-usd" href="#" target="_blank">Другие страны · доллары</a>
+    </div>
+    <p class="nkm-note" style="margin:12px 0 0">Сразу откроется страница оплаты в твоей валюте. Выбери сумму или впиши свою в «Другая сумма», укажи email для чека и нажми «Оплатить». Из России можно картой МИР или по СБП.</p>
+  </div>
+</section>
+
+<section class="nkm-w nkm-sec" id="nkm-guide">
+  <div class="nkm-card">
+    <span class="nkm-tag">Гайд</span>
+    <h3>Чернозём. Как говорить с партнёром о сексе, чтобы он слышал</h3>
+    <div class="nkm-gal" id="nkm-gal" tabindex="0" aria-label="Страницы гайда"></div>
+    <div class="nkm-row">
+      <a class="nkm-btn" href="https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/pdf/chernozem.pdf" target="_blank">Скачать PDF</a>
+      <span><button type="button" id="nkm-prev" aria-label="Назад">‹</button> <button type="button" id="nkm-next-p" aria-label="Вперёд">›</button></span>
+    </div>
+  </div>
+</section>
+
+<section class="nkm-w nkm-sec" id="nkm-next">
+  <div class="nkm-cta">
+    <h2>Что дальше</h2>
+    <div id="nkm-club" style="margin-top:12px"></div>
+    <div class="nkm-slot" data-slot="end"></div>
+    <a class="nkm-btn nkm-light" href="https://wa.me/77083309808?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%D0%B0%20%C2%AB%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%C2%BB" target="_blank">Написать Александре в WhatsApp</a>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+/* ===== НАСТРОЙКИ: меняются здесь ===== */
+var DONATE = { kaspi: "https://pay.kaspi.kz/pay/zbl6yqes", rub: "https://app.lava.top/products/98be03d8-1346-47fb-b9cf-b84d2440ea47/b1682001-3462-4391-964e-a01924425ec8?currency=RUB", eur: "https://app.lava.top/products/98be03d8-1346-47fb-b9cf-b84d2440ea47/b1682001-3462-4391-964e-a01924425ec8?currency=EUR", usd: "https://app.lava.top/products/98be03d8-1346-47fb-b9cf-b84d2440ea47/b1682001-3462-4391-964e-a01924425ec8?currency=USD" }; /* вставить ссылки на донат; пока пусто, блок скрыт */
+var PERIODS = [
+  { from: "2000-01-01", to: "2026-12-16",
+    frame: "Этот марафон – вход в первый блок клуба «ЛСД»: Любовь. В клубе эта тема идёт глубже.",
+    club: true,
+    banners: { day1: "lsd", day3: "lsd", end: "lsd" } },
+  { from: "2026-12-17", to: "2026-12-31",
+    frame: "", club: false,
+    banners: { } } /* сюда баннеры «Сладкого декабря» */
+];
+var BANNERS = {
+  lsd: { tags: "Клуб · онлайн", name: "ЛСД. Любовь. Секс. Деньги.",
+    status: "Мы начали 12 декабря · войти можно до 16 декабря",
+    text: "Первый блок клуба – Любовь: «Люби. Живи. Твори.», «Разрыв связей с бывшими», «Полюби все свои части».",
+    url: "https://nkseka.org/klub_lsd", button: "Вступить в клуб" }
+};
+/* ===================================== */
+var CDN = "https://cdn.jsdelivr.net/gh/troitskayaalexandra-gif/nkseka-marathon@main/";
+var CLUB = "<p>Многие из вас, уже проделали хорошую работу в марафоне. Диагностировали состояние отношений, попросили денег у мужчины) Заглянули в ядро своих теней архетипа Возлюбленная …</p>\n<p>Но теория без практики - это лишь знания без интеграции в психику и жизнь</p>\n<p>Я приглашаю вас пойти дальше в работу в мой клуб «ЛСД» Любовь. Секс. Деньги старт 12 декабря<br>4 недели обучения + 4 недели доступа</p>";
+var cards = [["Страшный суд", "Пора отпустить старые сценарии: обиды на бывших, мамины установки, привычку доказывать, что ты достойна любви. Зрелая любовь начинается там, где прошлое больше не управляет тобой.", "заметь, где ты реагируешь на мужчину «из прошлого», а не на него самого.", "скажи ему одну честную фразу, которую раньше боялась сказать. Простое «мне важно…» без упрёка.", "6:42"], ["Земля (туз)", "Любви нужна опора: тело, быт, ритуалы, забота делом. Хватит жить только эмоциями и ожиданиями, пусть чувства станут чем-то осязаемым.", "смотри, как он проявляет любовь поступками, а не словами.", "создай для вас что-то телесное и тёплое: ужин, массаж, объятия без повода. Прими его заботу без «я сама».", "7:02"], ["Зеркало", "Мужчина отражает твои отношения с собой. Что ты видишь в нём, то и живёт в тебе: холод, недоверие, страсть или нежность.", "поймай, что тебя в нём раздражает, и спроси себя: «Где это во мне?»", "сделай что-то для своей женственности и сексуальности: красивое бельё, танец, время у зеркала. Наполненная женщина притягивает, голодная давит.", "7:19"], ["Императрица", "Твоя сила в мягкости, изобилии и принятии. Зрелая любовь - это когда ты не контролируешь и не воюешь, а наполняешь пространство собой. Мужчина рядом с такой женщиной сам хочет давать.", "следи, где ты включаешь «генерала» и решаешь за двоих.", "попроси его о помощи и искренне поблагодари. Дай ему почувствовать себя нужным.", "7:34"], ["Башня", "Что-то должно рухнуть: иллюзии, фантазии о «правильном мужчине», отношения на костылях. Это не катастрофа, а расчистка места для настоящего.", "не цепляйся за то, что уже трещит. Посмотри правде в глаза.", "честный разговор о том, что тебя на самом деле не устраивает. Спокойно, без драмы. Если отношения настоящие, они это выдержат и станут крепче.", "6:20"], ["Воздух (туз)", "Ясность и слова. Зрелая любовь держится на умении говорить прямо, без намёков, игр и ожидания, что он «сам догадается».", "следи за словами: нет ли в них сарказма, колкости, проверок.", "напиши или скажи ему, чего ты хочешь, конкретно и с лёгкостью. И одно искреннее признание: что ты в нём ценишь.", "7:40"]];
+var words = [["Замёрзшая", "скованная, зажатая, холодная, бесчувственная, отстранённая, сухая, закрытая, терпящая, избегающая, безжизненная"], ["Стыдящаяся", "стыдливая, брезгливая, «грязная», «испорченная», некрасивая, закомплексованная, прячущаяся, ханжа, виноватая, неженственная"], ["Запретная", "пошлая, развратная, распущенная, похотливая, вульгарная, доступная, бесстыжая, ненасытная, порочная, легкомысленная"], ["Удобная", "безотказная, угождающая, стелющаяся ковриком, унижающаяся, покорная, хорошая девочка, имитирующая, молчащая, жертвенная, не умеющая сказать «нет»"], ["Голодная по любви", "зависимая, навязчивая, прилипчивая, выпрашивающая, ревнивая, одержимая, растворяющаяся, вечно ждущая, отчаянная, проверяющая"], ["Роковая", "манипулирующая, коварная, дразнящая, расчётливая, продажная, соперничающая, мстящая, тщеславная, неверная, наказывающая сексом"], ["Отвергнутая", "нежеланная, ненужная, неинтересная, скучная, «старая», запасная, использованная, недолюбленная, брошенная, недостойная"]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Almaty",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}
+var t = today(), P = null;
+for (var i=0;i<PERIODS.length;i++){ if (t>=PERIODS[i].from && t<=PERIODS[i].to) { P = PERIODS[i]; break; } }
+document.getElementById("nkm-frame").textContent = P && P.frame ? P.frame : "";
+document.getElementById("nkm-club").innerHTML = P && P.club ? CLUB : "";
+document.querySelectorAll(".nkm-slot").forEach(function(s){
+  var id = P && P.banners[s.getAttribute("data-slot")], b = id && BANNERS[id];
+  s.innerHTML = b ? '<div class="nkm-ban"><div class="nkm-tags">'+esc(b.tags)+'</div><h3>'+esc(b.name)+'</h3><p class="nkm-st">'+esc(b.status)+'</p><p>'+esc(b.text)+'</p><a class="nkm-btn" href="'+esc(b.url)+'" target="_blank">'+esc(b.button)+'</a></div>' : "";
+});
+if (DONATE.kaspi || DONATE.rub || DONATE.eur || DONATE.usd) {
+  document.getElementById("nkm-donate").hidden = false;
+  [["nkm-don-kaspi","kaspi"],["nkm-don-rub","rub"],["nkm-don-eur","eur"],["nkm-don-usd","usd"]].forEach(function(x){
+    var a = document.getElementById(x[0]); if (DONATE[x[1]]) a.href = DONATE[x[1]]; else a.style.display = "none"; });
+}
+var deck = document.getElementById("nkm-deck"), ans = document.getElementById("nkm-ans");
+deck.innerHTML = cards.map(function(c,i){return '<button type="button" aria-pressed="false" data-i="'+i+'" aria-label="Карта '+(i+1)+'">'+(i+1)+'</button>';}).join("");
+deck.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return; var i = +b.getAttribute("data-i"), c = cards[i];
+  deck.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===b);});
+  ans.hidden = false;
+  ans.innerHTML = '<h4>'+(i+1)+' - '+esc(c[0])+'</h4><p>'+esc(c[1])+'</p><p><b>Сегодня:</b> '+esc(c[2])+'</p><p><b>Действие:</b> '+esc(c[3])+'</p><div class="nkm-trk"><div class="nkm-t"><span>Трактовка карты</span><span>'+c[4]+'</span></div><audio controls preload="none" src="'+CDN+'audio/card'+(i+1)+'.mp3"></audio></div>';
+  ans.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("nkm-words").innerHTML = words.map(function(w){return '<div><b>'+esc(w[0])+'</b>'+esc(w[1])+'</div>';}).join("");
+var gal = document.getElementById("nkm-gal"), h = "";
+for (var n=1;n<=18;n++){ h += '<img src="'+CDN+'img/ch-'+String(n).padStart(2,"0")+'.jpg" alt="Страница '+n+'" loading="lazy" width="900" height="1601">'; }
+gal.innerHTML = h;
+function step(d){var im=gal.querySelector("img");gal.scrollBy({left:d*(im.getBoundingClientRect().width+10),behavior:"smooth"});}
+document.getElementById("nkm-prev").addEventListener("click", function(){step(-1);});
+document.getElementById("nkm-next-p").addEventListener("click", function(){step(1);});
+gal.addEventListener("keydown", function(e){if(e.key==="ArrowRight"){e.preventDefault();step(1);}if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}});
+document.addEventListener("play", function(e){document.querySelectorAll(".nkm audio,.nkm video").forEach(function(a){if(a!==e.target)a.pause();});}, true);
+})();
+</script>
