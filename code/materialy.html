@@ -18,7 +18,10 @@
 .nkm-frame:empty{display:none}
 .nkm-nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
 .nkm-nav .nkm-w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.nkm-nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.nkm-nav button{flex:none;cursor:pointer;font:600 15px Manrope,sans-serif;color:var(--ink);padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px}
+.nkm-nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.nkm-tab{display:none}.nkm-tab.nkm-on{display:block}
+.nkm-nextbtn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:16px;font:800 17px Manrope,sans-serif;cursor:pointer;margin:4px 0 32px}
 .nkm-sec{padding-top:36px;padding-bottom:8px;scroll-margin-top:64px}
 .nkm-dh{display:flex;gap:14px;align-items:center;margin-bottom:8px}
 .nkm-num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
@@ -72,17 +75,17 @@
 <polygon points="260,46 70,318 450,318" fill="none" stroke="#E3D6C3" stroke-width="18" stroke-linejoin="round"/>
 <polygon points="260,46 70,318 450,318" fill="none" stroke="#A00709" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="260" y="226" text-anchor="middle" font-size="17" font-weight="600" fill="#5A4D44" font-family="Manrope,sans-serif">любовь</text>
-<a href="#nkm-day1"><circle cx="260" cy="46" r="30" fill="#A00709"/><text x="260" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">1</text><text x="300" y="34" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Обязательства</text></a>
-<a href="#nkm-day2"><circle cx="70" cy="318" r="30" fill="#A00709"/><text x="70" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">2</text><text x="70" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Близость</text></a>
-<a href="#nkm-day3"><circle cx="450" cy="318" r="30" fill="#A00709"/><text x="450" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">3</text><text x="450" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Страсть</text></a>
+<a href="#day1" data-go="day1"><circle cx="260" cy="46" r="30" fill="#A00709"/><text x="260" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">1</text><text x="300" y="34" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Обязательства</text></a>
+<a href="#day2" data-go="day2"><circle cx="70" cy="318" r="30" fill="#A00709"/><text x="70" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">2</text><text x="70" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Близость</text></a>
+<a href="#day3" data-go="day3"><circle cx="450" cy="318" r="30" fill="#A00709"/><text x="450" y="326" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">3</text><text x="450" y="372" text-anchor="middle" font-size="17" font-weight="800" fill="#2E2521" font-family="Manrope,sans-serif">Страсть</text></a>
 </svg>
   <div class="nkm-frame" id="nkm-frame"></div>
 </header>
 <nav class="nkm-nav" aria-label="Разделы"><div class="nkm-w">
-  <a href="#nkm-start">Старт</a><a href="#nkm-day1">День 1</a><a href="#nkm-day2">День 2</a><a href="#nkm-day3">День 3</a><a href="#nkm-guide">Гайд</a><a href="#nkm-next">Что дальше</a>
+  <button type="button" data-go="start">Старт</button><button type="button" data-go="day1">День 1</button><button type="button" data-go="day2">День 2</button><button type="button" data-go="day3">День 3</button><button type="button" data-go="guide">Гайд</button>
 </div></nav>
 
-<section class="nkm-w nkm-sec" id="nkm-start">
+<section class="nkm-w nkm-sec nkm-tab" id="nkm-start" data-tab="start">
   <div class="nkm-card">
     <p>Мои дорогие, привет!<br>Я Ксения, NKSEKA, и я так рада видеть вас здесь</p>
 <p>Добро пожаловать на бесплатный марафон «Любовный треугольник»!</p>
@@ -101,9 +104,11 @@
     <p class="nkm-note">Для тех, кто его не проходил</p>
     <p style="margin:0"><a href="https://nkseka.org/test" target="_blank">nkseka.org/test</a></p>
   </div>
+  <div class="nkm-donslot"></div>
+  <div class="nkm-nextslot"></div>
 </section>
 
-<section class="nkm-w nkm-sec" id="nkm-day1">
+<section class="nkm-w nkm-sec nkm-tab" id="nkm-day1" data-tab="day1">
   <div class="nkm-dh"><div class="nkm-num">1</div><div><div class="nkm-date">6 декабря</div><h2>Обязательства</h2></div></div>
   <p class="nkm-intro">Убивает ли бытовуха любовь? Кармические браки: что держит нас там, где уже нет жизни. Патриархальные браки против божественных союзов?</p>
   <div class="nkm-card">
@@ -132,9 +137,11 @@
 Скучаешь - вырази это букетом цветов.</p><p>Нас в принципе не учили партнёрству. Не учили разделять радость и участвовать в жизни друг друга. Как двум самодостаточным людям сделать жизнь ещё изобильнее - этому мы только учимся.</p><p>Да, многие женщины сейчас зарабатывают САМИ. И мужчинам стала непонятна их роль. То ли быть на подхвате. То ли вообще не лезть - она же сама справляется. То ли расслабиться и пристроиться к её деньгам - у неё это вон лучше получается. То ли взять на себя роль чувственного, отвечающего за телесную близость и эмоции в паре, а женщине оставить быт, детей и деньги. А на выходе получаем перекос в ответственности, заебанную жену и в край охуевшего мужика *простите, не удержалась.</p><p>Я уже слышу: «А ты мне чтоооо можешь дать как женщина?» Кастрировать могу.</p><p>Мы, женщины, с этим хорошо справляемся. Наша всеобщая мантра «Ой, я сама» легко обрезает слабому мужчине потенцию. И вот он уже визжит, как пацан, с пеной у рта доказывая, что салат ты должна оплатить сама, а он и так достойный муЩщиииинааа.</p><p>А вот если бы в ответ на наше «я сама» мы слышали что-то вроде: «Ты что, думаешь, я не способен заплатить за женщину? Не позорь меня. Давай закажи кроме салата ещё стейк, нам через неделю на море лететь - набирайся сил»… И не из манипуляции «сейчас поиграю в мужика, а она мне за еду даст». А по-настоящему - из своей мужской потенции. Из того самого достоинства, щедрости духа, способности добиваться и играть в эту жизнь по-крупному. Из своей силы, а не из жадности и мелочности…</p><p>Продолжение следует.</p></details>
   </div>
   <div class="nkm-slot" data-slot="day1"></div>
+  <div class="nkm-donslot"></div>
+  <div class="nkm-nextslot"></div>
 </section>
 
-<section class="nkm-w nkm-sec" id="nkm-day2">
+<section class="nkm-w nkm-sec nkm-tab" id="nkm-day2" data-tab="day2">
   <div class="nkm-dh"><div class="nkm-num">2</div><div><div class="nkm-date">7 декабря</div><h2>Близость</h2></div></div>
   <p class="nkm-intro">Родственная душа: почему с одним можно молчать часами, а с другим одиноко даже вдвоём</p>
   <div class="nkm-card">
@@ -154,9 +161,11 @@
     <div class="nkm-ans" id="nkm-ans" hidden></div>
   </div>
   <div class="nkm-slot" data-slot="day2"></div>
+  <div class="nkm-donslot"></div>
+  <div class="nkm-nextslot"></div>
 </section>
 
-<section class="nkm-w nkm-sec" id="nkm-day3">
+<section class="nkm-w nkm-sec nkm-tab" id="nkm-day3" data-tab="day3">
   <div class="nkm-dh"><div class="nkm-num">3</div><div><div class="nkm-date">8 декабря</div><h2>Страсть</h2></div></div>
   <p class="nkm-intro">Близнецовое пламя: влечение или зависимость? Что происходит с сексом с годами в паре? Как лучше поддерживать флирт, страсть в паре?</p>
   <div class="nkm-card">
@@ -190,24 +199,26 @@
     <p>И самое главное:<br>Девочки, третий этап: намерение<br>Посмотрите на свои крылья и выберите одно качество. Не самое красивое, а то, от которого внутри: «ох, вот этого мне сейчас не хватает». Можно два, но не больше. Обведите его и поставьте намерение на 21 день или 40 дней - взращивать это состояние в себе!</p>
   </div>
   <div class="nkm-slot" data-slot="day3"></div>
+  <div class="nkm-donslot"></div>
+  <div class="nkm-nextslot"></div>
 </section>
 
-<section class="nkm-w nkm-sec nkm-don" id="nkm-donate" hidden>
+<template id="nkm-dontpl"><div class="nkm-don">
   <div class="nkm-card">
     <h3>Поблагодарить Ксению</h3>
     <p>Марафон бесплатный. Если хочешь поблагодарить Ксению, можно оставить донат на любую сумму. Сейчас или после того, как пройдёшь марафон.</p>
     <p style="margin:0 0 4px;font-weight:600">Откуда ты платишь?</p>
     <div class="nkm-dgrid">
-    <a class="nkm-btn" id="nkm-don-kaspi" href="#" target="_blank">Казахстан · Kaspi</a>
-    <a class="nkm-btn" id="nkm-don-rub" href="#" target="_blank">Россия · рубли</a>
-    <a class="nkm-btn" id="nkm-don-eur" href="#" target="_blank">Европа · евро</a>
-    <a class="nkm-btn" id="nkm-don-usd" href="#" target="_blank">Другие страны · доллары</a>
+    <a class="nkm-btn" data-don="kaspi" href="#" target="_blank">Казахстан · Kaspi</a>
+    <a class="nkm-btn" data-don="rub" href="#" target="_blank">Россия · рубли</a>
+    <a class="nkm-btn" data-don="eur" href="#" target="_blank">Европа · евро</a>
+    <a class="nkm-btn" data-don="usd" href="#" target="_blank">Другие страны · доллары</a>
     </div>
     <p class="nkm-note" style="margin:12px 0 0">Сразу откроется страница оплаты в твоей валюте. Выбери сумму или впиши свою в «Другая сумма», укажи email для чека и нажми «Оплатить». Из России можно картой МИР или по СБП.</p>
   </div>
-</section>
+</div></template>
 
-<section class="nkm-w nkm-sec" id="nkm-guide">
+<section class="nkm-w nkm-sec nkm-tab" id="nkm-guide" data-tab="guide">
   <div class="nkm-card">
     <span class="nkm-tag">Гайд</span>
     <h3>Чернозём. Как говорить с партнёром о сексе, чтобы он слышал</h3>
@@ -217,15 +228,15 @@
       <span><button type="button" id="nkm-prev" aria-label="Назад">‹</button> <button type="button" id="nkm-next-p" aria-label="Вперёд">›</button></span>
     </div>
   </div>
-</section>
+  <div class="nkm-donslot"></div>
 
-<section class="nkm-w nkm-sec" id="nkm-next">
   <div class="nkm-cta">
     <h2>Что дальше</h2>
     <div id="nkm-club" style="margin-top:12px"></div>
     <div class="nkm-slot" data-slot="end"></div>
     <a class="nkm-btn nkm-light" href="https://wa.me/77083309808?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%D0%B0%20%C2%AB%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%C2%BB" target="_blank">Написать Александре в WhatsApp</a>
   </div>
+
 </section>
 </div>
 
@@ -263,11 +274,33 @@ document.querySelectorAll(".nkm-slot").forEach(function(s){
   var id = P && P.banners[s.getAttribute("data-slot")], b = id && BANNERS[id];
   s.innerHTML = b ? '<div class="nkm-ban"><div class="nkm-tags">'+esc(b.tags)+'</div><h3>'+esc(b.name)+'</h3><p class="nkm-st">'+esc(b.status)+'</p><p>'+esc(b.text)+'</p><a class="nkm-btn" href="'+esc(b.url)+'" target="_blank">'+esc(b.button)+'</a></div>' : "";
 });
-if (DONATE.kaspi || DONATE.rub || DONATE.eur || DONATE.usd) {
-  document.getElementById("nkm-donate").hidden = false;
-  [["nkm-don-kaspi","kaspi"],["nkm-don-rub","rub"],["nkm-don-eur","eur"],["nkm-don-usd","usd"]].forEach(function(x){
-    var a = document.getElementById(x[0]); if (DONATE[x[1]]) a.href = DONATE[x[1]]; else a.style.display = "none"; });
+var tpl = document.getElementById("nkm-dontpl");
+if (tpl && (DONATE.kaspi || DONATE.rub || DONATE.eur || DONATE.usd)) {
+  document.querySelectorAll(".nkm-donslot").forEach(function(slot){
+    slot.appendChild(tpl.content.cloneNode(true));
+    slot.querySelectorAll("[data-don]").forEach(function(a){ var u = DONATE[a.getAttribute("data-don")]; if (u) a.href = u; else a.style.display = "none"; });
+  });
 }
+var ORDER = ["start","day1","day2","day3","guide"], NAMES = {start:"Старт",day1:"День 1",day2:"День 2",day3:"День 3",guide:"Гайд"};
+document.querySelectorAll(".nkm-nextslot").forEach(function(slot){
+  var cur = slot.closest(".nkm-tab").getAttribute("data-tab"), n = ORDER[ORDER.indexOf(cur)+1];
+  if (n) slot.innerHTML = '<button type="button" class="nkm-nextbtn" data-go="'+n+'">Дальше: '+NAMES[n]+' →</button>';
+});
+var root = document.querySelector(".nkm"), navEl = document.querySelector(".nkm-nav");
+function show(id, scroll){
+  if (ORDER.indexOf(id) < 0) id = "start";
+  document.querySelectorAll(".nkm-tab").forEach(function(s){ s.classList.toggle("nkm-on", s.getAttribute("data-tab") === id); });
+  document.querySelectorAll(".nkm-nav [data-go]").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-go") === id); });
+  var act = document.querySelector('.nkm-nav [data-go="'+id+'"]'); if (act) { var w = act.parentNode; w.scrollTo({left: Math.max(0, act.offsetLeft - 16), behavior: "smooth"}); }
+  document.querySelectorAll(".nkm audio,.nkm video").forEach(function(a){ a.pause(); });
+  try { history.replaceState(null, "", "#" + id); } catch(e) {}
+  if (scroll) { var y = navEl.getBoundingClientRect().top + window.pageYOffset - 4; window.scrollTo({top: y, behavior: "smooth"}); }
+}
+root.addEventListener("click", function(e){
+  var g = e.target.closest("[data-go]"); if (!g) return;
+  e.preventDefault(); show(g.getAttribute("data-go"), true);
+});
+show((location.hash || "").replace("#",""), false);
 var deck = document.getElementById("nkm-deck"), ans = document.getElementById("nkm-ans");
 deck.innerHTML = cards.map(function(c,i){return '<button type="button" aria-pressed="false" data-i="'+i+'" aria-label="Карта '+(i+1)+'">'+(i+1)+'</button>';}).join("");
 deck.addEventListener("click", function(e){
