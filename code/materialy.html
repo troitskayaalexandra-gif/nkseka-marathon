@@ -331,7 +331,7 @@ function show(id, scroll){
   document.querySelectorAll(".nkm audio,.nkm video").forEach(function(a){ a.pause(); });
   try { history.replaceState(null, "", "#" + id); } catch(e) {}
   try { if (window.instgrm) window.instgrm.Embeds.process(); } catch(e) {}
-  if (scroll) { var y = navEl.getBoundingClientRect().top + window.pageYOffset - 4; window.scrollTo({top: y, behavior: "smooth"}); }
+  if (scroll) { var sec = document.getElementById("nkm-" + id); var y = sec.getBoundingClientRect().top + window.pageYOffset - navEl.offsetHeight - 8; window.scrollTo(0, Math.max(0, y)); }
 }
 root.addEventListener("click", function(e){
   var g = e.target.closest("[data-go]"); if (!g) return;
