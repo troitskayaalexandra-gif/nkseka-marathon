@@ -102,12 +102,329 @@
     <p>Божественные союзы - эзотерическая сказка или возможность нового времени?</p>
     <p style="margin:0">Каждый день от меня будут аудио подкасты, небольшие задания и пища для исследования</p>
   </div>
-  <div class="nkm-card">
-    <span class="nkm-tag">Тест</span>
-    <h3>Какая у тебя любовь?</h3>
-    <p class="nkm-note">Для тех, кто его не проходил</p>
-    <p style="margin:0"><a href="https://nkseka.org/test" target="_blank">nkseka.org/test</a></p>
-  </div>
+<style>
+#lt{--sand:#EDE4D6;--esp:#2E2521;--card:#E3D6C3;--mut:#5A4D44;--red:#A00709;--redh:#7d0506;--redd:#E8908F;
+  background:var(--sand)!important;color:var(--esp)!important;font-family:'Manrope',Arial,sans-serif!important;
+  box-sizing:border-box;padding:28px 18px 24px;border:1px solid #E3D6C3;border-radius:12px;margin:0 0 14px;-webkit-font-smoothing:antialiased;scroll-margin-top:72px}
+#lt *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Manrope',Arial,sans-serif!important}
+#lt .w{max-width:560px;margin:0 auto}
+#lt .scr{display:none}
+#lt .scr.on{display:block;animation:ltIn .35s ease}
+@keyframes ltIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#lt .brand{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--esp)!important;margin:0 0 36px}
+#lt .kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)!important;margin:0 0 14px}
+#lt h1,#lt h2,#lt h3{font-weight:800!important;color:var(--esp)!important;margin:0 0 18px;line-height:1.08;letter-spacing:-.02em}
+#lt h1{font-size:44px}
+#lt h2{font-size:34px}
+#lt h3{font-size:24px}
+#lt p{font-size:17px;line-height:1.55;margin:0 0 14px;color:var(--esp)!important;font-weight:400}
+#lt .mut{color:var(--mut)!important}
+#lt .sm{font-size:14px!important}
+#lt .btn{display:block;width:100%;border:0;border-radius:6px;background:var(--red)!important;color:#fff!important;
+  font-size:17px;font-weight:800;padding:19px 20px;text-align:center;cursor:pointer;text-decoration:none!important;transition:background .15s}
+#lt .btn:hover{background:var(--redh)!important}
+#lt .btn.ghost{background:transparent!important;color:var(--esp)!important;border:1.5px solid var(--esp)}
+#lt .btn.ghost:hover{background:var(--card)!important}
+#lt .link{background:none;border:0;padding:12px 0;color:var(--mut)!important;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#lt .rules{border-top:1px solid rgba(46,37,33,.18);margin:26px 0;padding-top:20px}
+#lt .rules div{display:flex;gap:12px;font-size:15px;line-height:1.5;margin-bottom:10px;color:var(--esp)}
+#lt .rules b{color:var(--red);font-weight:800;min-width:18px}
+#lt .tri-hero{display:block;width:180px;margin:0 0 30px}
+
+/* вопросы */
+#lt .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--mut)}
+#lt .bar{height:4px;background:var(--card);border-radius:2px;overflow:hidden;margin-bottom:44px}
+#lt .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+#lt .q{font-size:27px;font-weight:800;line-height:1.25;letter-spacing:-.01em;min-height:136px;margin:0 0 34px;color:var(--esp)}
+#lt .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+#lt .yn button{border:1.5px solid var(--esp);background:transparent;color:var(--esp);border-radius:6px;padding:22px 10px;font-size:19px;font-weight:800;cursor:pointer;transition:all .12s}
+@media (hover:hover){#lt .yn button:hover{background:var(--esp);color:var(--sand)}}
+#lt .yn button.sel{background:var(--red);border-color:var(--red);color:#fff}
+
+/* треугольник */
+#lt .tri{display:block;width:100%;max-width:340px;margin:8px auto 18px}
+#lt .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 28px}
+#lt .nums div{background:var(--card);border-radius:6px;padding:14px 8px;text-align:center}
+#lt .nums b{display:block;font-size:26px;font-weight:800;color:var(--esp)}
+#lt .nums span{font-size:12px;font-weight:600;color:var(--mut)}
+
+/* замок */
+#lt .lock{border:1.5px dashed rgba(46,37,33,.35);border-radius:6px;padding:18px 18px 16px;margin:0 0 24px}
+#lt .lock .blur{font-size:26px;font-weight:800;filter:blur(9px);user-select:none;margin:6px 0 4px;color:var(--esp)}
+#lt .efir-mini{background:var(--esp);color:var(--sand);border-radius:6px;padding:18px;margin:0 0 24px}
+#lt .efir-mini p{color:var(--sand)!important;font-size:15px;margin:0}
+#lt .efir-mini b{color:var(--redd)}
+
+/* слот формы Tilda */
+#lt .fslot .t-rec{padding:0!important;background:none!important}
+#lt .fslot .t-container,#lt .fslot .t-col,#lt .fslot .t-container_100{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important}
+#lt .fslot .t-section__topwrapper,#lt .fslot .t-section__title,#lt .fslot .t-section__descr,#lt .fslot .t-title,#lt .fslot .t-descr,#lt .fslot .t-name,#lt .fslot .t-text{display:none!important}
+#lt .fslot .t-input{background:#fff!important;border:1.5px solid rgba(46,37,33,.25)!important;border-radius:6px!important;color:var(--esp)!important;font-size:17px!important;height:58px!important}
+#lt .fslot .t-input:focus{border-color:var(--esp)!important}
+#lt .fslot .t-input-title{font-size:14px!important;font-weight:600!important;color:var(--esp)!important;padding-bottom:6px!important}
+#lt .fslot .t-submit{background:var(--red)!important;color:#fff!important;border-radius:6px!important;font-weight:800!important;font-size:17px!important;height:60px!important;width:100%!important}
+#lt .fslot .t-submit:hover{background:var(--redh)!important}
+#lt .fslot .t-form__submit{width:100%!important}
+#lt .fslot .t-form__inputsbox{display:block!important}
+#lt .note{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
+
+/* результат */
+#lt .row{margin-bottom:16px}
+#lt .row .h{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:7px}
+#lt .row .h em{font-style:normal;font-weight:600;color:var(--mut)}
+#lt .row .h em.ok{color:var(--red)}
+#lt .track{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
+#lt .track i{display:block;height:100%;border-radius:5px;background:var(--red);width:0;transition:width .8s ease}
+#lt .track i.low{background:var(--mut)}
+#lt .shot{border:1.5px dashed var(--red);border-radius:6px;padding:14px 16px;margin:22px 0 0;font-size:15px;line-height:1.45;color:var(--esp)}
+#lt .shot b{display:block;color:var(--red);font-weight:800;font-size:16px;margin-bottom:3px}
+#lt .txt{margin:30px 0 8px}
+#lt .next{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:20px 0 36px}
+#lt .next p{margin:0;font-weight:600}
+#lt .passion{background:var(--card);border-radius:6px;padding:26px 20px;margin:0 0 20px}
+#lt .passion h3{font-size:22px;margin-bottom:12px}
+#lt .passion p{font-size:16px;margin:0}
+#lt .efir > p{margin-bottom:22px}
+#lt .efir p b{color:var(--sand);font-weight:800}
+#lt .efir{background:var(--esp);border-radius:6px;padding:30px 22px;margin:0 0 30px}
+#lt .efir .kick{color:var(--redd)!important}
+#lt .efir h3,#lt .efir p{color:var(--sand)!important}
+#lt .efir ul{list-style:none;margin:6px 0 18px;padding:0}
+#lt .efir p+ul+p{margin-bottom:22px}
+#lt .efir li{position:relative;padding:0 0 0 22px;margin:0 0 12px;font-size:16px;line-height:1.45;color:var(--sand)}
+#lt .efir li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--redd);border-radius:50%}
+#lt .efir .sm{color:rgba(237,228,214,.7)!important;margin:14px 0 0;text-align:center}
+#lt .share{display:grid;gap:10px}
+@media (max-width:480px){#lt{padding-top:22px}#lt .tri-hero{width:120px;margin-bottom:22px}#lt .rules{margin:20px 0}#lt h1{font-size:36px}#lt h2{font-size:29px}#lt .q{font-size:23px;min-height:120px}#lt .brand{margin-bottom:28px}}
+</style>
+
+<div id="lt"><div class="w">
+
+  <!-- 1. СТАРТ -->
+  <section class="scr on" data-s="start">
+    <svg class="tri-hero" viewBox="0 0 200 180" aria-hidden="true">
+      <polygon points="100,10 190,170 10,170" fill="none" stroke="#2E2521" stroke-width="2"/>
+      <polygon points="100,60 150,150 45,152" fill="#A00709" opacity=".9"/>
+    </svg>
+    <div class="kick">Тест · 2 минуты</div>
+    <h1>Какая у тебя любовь?</h1>
+    <p>Психолог Роберт Стернберг описал любовь как треугольник из трёх частей: близость, страсть и обязательства. От того, какие из них есть в паре, зависит, какая у вас любовь. Всего вариантов восемь.</p>
+    <p class="mut">Если ты в отношениях, отвечай про них. Если сейчас пары нет, про последние значимые отношения.</p>
+    <div class="rules">
+      <div><b>1</b><span>15 утверждений, на каждое только «да» или «нет».</span></div>
+      <div><b>2</b><span>Бывает по-разному? Спроси себя, чего было больше за последние месяцы.</span></div>
+      <div><b>3</b><span>Сомневаешься дольше пяти секунд, ставь «нет». Когда что-то правда есть, это чувствуешь сразу.</span></div>
+    </div>
+    <button class="btn" type="button" data-lt="begin">Пройти тест</button>
+  </section>
+
+  <!-- 2. ВОПРОС -->
+  <section class="scr" data-s="q">
+    <div class="top"><span id="ltBlock">Близость</span><span id="ltNum">1 из 15</span></div>
+    <div class="bar"><i id="ltBar"></i></div>
+    <div class="q" id="ltQ"></div>
+    <div class="yn">
+      <button type="button" data-a="1">Да</button>
+      <button type="button" data-a="0">Нет</button>
+    </div>
+    <button class="link" type="button" id="ltBack">← Назад</button>
+  </section>
+
+  <!-- 4. РЕЗУЛЬТАТ -->
+  <section class="scr" data-s="res">
+    <div class="kick">Твой тип любви</div>
+    <h2 id="ltType"></h2>
+    <div class="tri-slot"></div>
+    <div id="ltRows"></div>
+    <div class="shot"><b>Сделай скриншот своего треугольника</b>Он пригодится в подкастах марафона: там я разбираю треугольники, сравни со своими цифрами.</div>
+    <p class="txt" id="ltTxt"></p>
+    <div class="next"><p id="ltNext"></p></div>
+
+    <div class="passion">
+      <div class="kick">Про страсть</div>
+      <h3 id="ltPH"></h3>
+      <p id="ltPT"></p>
+    </div>
+
+    <button class="btn" type="button" data-go="day1" style="margin:0 0 20px">Начать марафон: День 1 →</button>
+
+    <div class="share">
+      <a class="btn ghost" id="ltIg" target="_blank" rel="noopener">Вернуться в Instagram @nkseka</a>
+      <button class="link" id="ltAgain" style="margin-top:8px">Пройти тест заново</button>
+    </div>
+  </section>
+</div></div>
+
+<script>
+(function(){
+/* ========== CONFIG: меняй только здесь ========== */
+var CONFIG = {
+  instagram: 'https://www.instagram.com/nkseka/',
+  // Блок «Про страсть» под результатом. Текст заменить на слова Ксении (от первого лица).
+  passionLow:  { h:'Почему уходит страсть', t:'Чаще всего дело не в партнёре. Страсть гаснет от усталости, от ролей мамы и хозяйки, в которых не остаётся места женщине, и от стыда за свои желания. Когда тело живёт только в режиме «надо», хотеть просто нечем. Поэтому я начинаю с тела, а не с отношений.' },
+  passionHigh: { h:'Как сохранить страсть', t:'Страсть держится на новизне и на том, что у тебя есть своя жизнь, а не только «мы»: свои интересы, своё время, своё тело. Поддерживать её намного проще, чем потом возвращать.' },
+  metrikaId: 88268608,
+  statsUrl: 'https://script.google.com/macros/s/AKfycbyaREkp7Kw--DwTY5K8Ve71mLVaksuBQTdqWhWgW_0ZoiRjiCj9mlLfGJEd0ijIt8So/exec',      // ссылка веб-приложения Google Apps Script (анонимный счётчик результатов). Пусто = не отправлять
+  source: 'marafon_page'
+};
+/* ================================================ */
+
+var Q = [
+ ['Я могу рассказать ему о своих страхах и слабостях и не боюсь осуждения',0],
+ ['Когда мне трудно, он первый, к кому я хочу обратиться',0],
+ ['Мы говорим не только о быте и деньгах, но и о чувствах',0],
+ ['Рядом с ним я чувствую, что меня понимают и принимают такой, какая я есть',0],
+ ['Мне правда интересно, что он чувствует и о чём думает',0],
+ ['Меня по-прежнему волнует его прикосновение, взгляд, запах',1],
+ ['Я часто думаю о нём в течение дня, и мне хочется его',1],
+ ['Наша сексуальная жизнь приносит мне удовольствие и радость',1],
+ ['Между нами есть искра: флирт, игра, желание',1],
+ ['Рядом с ним я чувствую себя желанной женщиной',1],
+ ['Я вижу нас вместе через 5 лет и строю планы с учётом него',2],
+ ['Даже в трудные периоды я не рассматриваю расставание как выход',2],
+ ['Мы договорились о том, что важно в наших отношениях, и держим эти договорённости',2],
+ ['Я чувствую ответственность за наши отношения и готова в них вкладываться',2],
+ ['Я выбираю его снова и снова, даже когда эмоции утихают',2]
+];
+var BLOCKS = ['Близость','Страсть','Обязательства'];
+
+var TYPES = {
+ '111':{k:'sovershennaya',n:'Совершенная любовь',
+  t:'У вас есть всё: близость, страсть и обязательства. Это редкость, и Стернберг говорил, что сохранить совершенную любовь сложнее, чем её достичь. Главный риск: привыкнуть и перестать вкладываться, особенно в страсть.',
+  x:'Страсть уходит первой, когда всё хорошо и спокойно. Её поддерживают не отношения, а твоё собственное желание. Об этом я буду говорить на марафоне, подробности ниже.'},
+ '110':{k:'romanticheskaya',n:'Романтическая любовь',
+  t:'Вам хорошо вместе: вы близки, и между вами есть желание. Но пока нет общего «мы» на будущее, договорённостей и планов. Такие отношения яркие, но уязвимые: без обязательств они могут остаться красивой главой, а не историей.',
+  x:'Чтобы появилось общее будущее, сначала нужно понять, чего хочешь ты сама, и суметь сказать это вслух.'},
+ '101':{k:'druzheskaya',n:'Дружеская любовь',
+  t:'Вы надёжная команда: вам тепло, спокойно и безопасно друг с другом. Но страсть ушла или не успела разгореться. Многие пары живут так годами и чувствуют себя «соседями» или «родственниками». Желание можно вернуть, и начинается это с тела, а не с разговоров.',
+  x:'Страсть не возвращают разговорами о ней. Сначала ты заново замечаешь собственное желание. Как это сделать, расскажу на марафоне, подробности ниже.'},
+ '011':{k:'rokovaya',n:'Роковая любовь',
+  t:'Между вами есть притяжение и договорённости, но не хватает главного: близости. Вы можете вместе спать, жить и строить планы, но оставаться чужими людьми. Такие отношения часто начинаются бурно и быстро, а потом на их месте появляется одиночество вдвоём.',
+  x:'Близость появляется, когда ты можешь сказать, что чувствуешь и чего хочешь. Этому можно научиться, и начать можно с себя.'},
+ '100':{k:'simpatiya',n:'Симпатия',
+  t:'Вам легко и тепло с этим человеком, есть доверие и понимание. Но нет ни желания, ни планов вместе. Это похоже на дружбу. Важно честно спросить себя, чего вы хотите от этих отношений.',
+  x:'Ответ на вопрос «чего я хочу» начинается с того, что ты слышишь свои желания. Многие женщины их просто не замечают.'},
+ '010':{k:'vlyublyonnost',n:'Влюблённость',
+  t:'Сильное притяжение, мысли о нём весь день, но пока нет ни близости, ни общего будущего. Это самое яркое и самое хрупкое состояние. Оно может перерасти в любовь, а может закончиться, как только уйдёт новизна.',
+  x:'Чтобы влюблённость стала любовью, нужна близость: когда он видит тебя настоящую. И почему иногда тянет не к тому, кто рядом, а к бывшему, тоже разберу на марафоне.'},
+ '001':{k:'pustaya',n:'Пустая любовь',
+  t:'Вас держат обязательства: дом, дети, деньги, привычка. Близости и страсти почти не осталось. Это не приговор. Многие пары проходят через этот этап, и связь можно вернуть, если оба готовы.',
+  x:'Первый шаг почти всегда один: вернуть себе собственное желание. Без него обязательства становятся грузом.'},
+ '000':{k:'pauza',n:'Отношения на паузе',
+  t:'Сейчас в отношениях мало близости, страсти и обязательств. Возможно, вы переживаете сложный период, или эти отношения уже закончились внутри. Это хороший момент остановиться и понять, чего хотите именно вы.',
+  x:'Этот результат про тебя, а не про него. Что тебе нужно и чего ты хочешь: с этого стоит начать.'}
+};
+
+var root = document.getElementById('lt');
+var $ = function(s){return root.querySelector(s)};
+var ans = [], cur = 0, res = null, revealed = false, busy = false;
+
+$('#ltIg').href = CONFIG.instagram;
+$('#ltIg').onclick = function(){ goal('lovetest_to_ig'); };
+
+
+function show(name){
+  [].forEach.call(root.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.getAttribute('data-s')===name)});
+  var top = root.getBoundingClientRect().top + window.pageYOffset - 72;
+  if (Math.abs(window.pageYOffset - top) > 40) window.scrollTo({top:top,behavior:'smooth'});
+}
+/* ---- анонимный учёт результатов: без имён и контактов ---- */
+function track(r){
+  var repeat = false;
+  try{ repeat = localStorage.getItem('lt_done')==='1'; localStorage.setItem('lt_done','1'); }catch(e){}
+  var data = {тип:r.type.n, близость:r.s[0], страсть:r.s[1], обязательства:r.s[2], повтор: repeat?'да':'нет'};
+  goal('lovetest_finish', data);
+  goal('lovetest_type_'+r.type.k);
+  try{ if(window.ym) window.ym(CONFIG.metrikaId,'params',{тест_любовь:{тип:r.type.n, близость:r.s[0], страсть:r.s[1], обязательства:r.s[2]}}); }catch(e){}
+  if (CONFIG.statsUrl){
+    try{
+      fetch(CONFIG.statsUrl,{method:'POST',mode:'no-cors',body:JSON.stringify({type:r.type.n,b:r.s[0],s:r.s[1],o:r.s[2],repeat:repeat,source:CONFIG.source})}).catch(function(){});
+    }catch(e){}
+  }
+}
+function goal(g){
+  try{ if(window.ym) window.ym(CONFIG.metrikaId,'reachGoal',g, arguments[1]||{}); }catch(e){}
+  try{ if(g==='lovetest_lead' && window.fbq) window.fbq('track','Lead',{content_name:'lovetest'}); }catch(e){}
+}
+
+/* ---- вопросы ---- */
+function renderQ(){
+  var q = Q[cur];
+  $('#ltQ').textContent = q[0];
+  $('#ltBlock').textContent = BLOCKS[q[1]];
+  $('#ltNum').textContent = (cur+1)+' из 15';
+  $('#ltBar').style.width = (cur/15*100)+'%';
+  [].forEach.call(root.querySelectorAll('.yn button'),function(b){b.classList.toggle('sel', ans[cur]!==undefined && String(ans[cur])===b.getAttribute('data-a'))});
+  $('#ltBack').style.visibility = cur ? 'visible' : 'hidden';
+}
+$('[data-lt="begin"]').onclick = function(){ ans=[]; cur=0; busy=false; renderQ(); show('q'); goal('lovetest_start'); };
+[].forEach.call(root.querySelectorAll('.yn button'),function(b){
+  b.onclick = function(){
+    if (busy) return;            // защита от двойного нажатия: иначе результат уходит в таблицу дважды
+    busy = true;
+    ans[cur] = +b.getAttribute('data-a'); b.classList.add('sel');
+    setTimeout(function(){
+      if (cur < 14){ cur++; renderQ(); busy = false; } else { $('#ltBar').style.width='100%'; finish(); }
+    }, 180);
+  };
+});
+$('#ltBack').onclick = function(){ if(cur>0){cur--; renderQ();} };
+
+/* ---- подсчёт ---- */
+function calc(){
+  var s=[0,0,0]; ans.forEach(function(a,i){ s[Q[i][1]] += a; });
+  var key = s.map(function(v){return v>=3?'1':'0'}).join('');
+  return {s:s, key:key, type:TYPES[key]};
+}
+
+/* ---- треугольник ---- */
+function triSVG(s){
+  var cx=170, cy=178, R=140, ang=[-90,150,30];      // верх: близость, слева: страсть, справа: обязательства
+  function pt(i,r){var a=ang[i]*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+  var outer=[0,1,2].map(function(i){return pt(i,R).join(',')}).join(' ');
+  var mid=[0,1,2].map(function(i){return pt(i,R*0.6).join(',')}).join(' ');
+  var inner=[0,1,2].map(function(i){return pt(i,R*Math.max(s[i],0.35)/5).join(',')}).join(' ');
+  var L=[['Близость',170,22,'middle'],['Страсть',18,272,'start'],['Обязательства',322,272,'end']];
+  var h='<svg class="tri" viewBox="0 0 340 290" aria-label="Треугольник: близость '+s[0]+', страсть '+s[1]+', обязательства '+s[2]+'">';
+  h+='<polygon points="'+outer+'" fill="none" stroke="#2E2521" stroke-width="1.5"/>';
+  h+='<polygon points="'+mid+'" fill="none" stroke="#2E2521" stroke-opacity=".2" stroke-dasharray="4 4"/>';
+  h+='<polygon points="'+inner+'" fill="#A00709" fill-opacity=".88"/>';
+  L.forEach(function(l,i){h+='<text x="'+l[1]+'" y="'+l[2]+'" text-anchor="'+l[3]+'" font-family="Manrope,Arial" font-size="14" font-weight="800" fill="#2E2521">'+l[0]+' '+s[i]+'</text>';});
+  return h+'</svg>';
+}
+function status(v){ return v>=4 ? ['есть','ok'] : v===3 ? ['есть, но нестабильно','ok'] : ['не хватает','']; }
+
+function finish(){
+  res = calc();
+  try{ localStorage.setItem('lt_last', JSON.stringify(res.s)); }catch(e){}
+  track(res);
+  reveal();
+}
+
+function reveal(){
+  if (!res) return;
+  revealed = true;
+  var t = res.type;
+  $('#ltType').textContent = t.n;
+  $('[data-s="res"] .tri-slot').innerHTML = triSVG(res.s);
+  $('#ltRows').innerHTML = res.s.map(function(v,i){
+    var st=status(v);
+    return '<div class="row"><div class="h"><span>'+BLOCKS[i]+' · '+v+' из 5</span><em class="'+st[1]+'">'+st[0]+'</em></div><div class="track"><i class="'+(v>=3?'':'low')+'" data-w="'+(v/5*100)+'"></i></div></div>';
+  }).join('');
+  $('#ltTxt').textContent = t.t;
+  $('#ltNext').textContent = t.x;
+  var P = res.s[1]>=3 ? CONFIG.passionHigh : CONFIG.passionLow;
+  $('#ltPH').textContent = P.h; $('#ltPT').textContent = P.t;
+  show('res');
+  setTimeout(function(){[].forEach.call(root.querySelectorAll('.track i'),function(i){i.style.width=i.getAttribute('data-w')+'%'})},80);
+}
+
+/* ---- поделиться / заново ---- */
+$('#ltAgain').onclick = function(){ revealed=false; res=null; show('start'); };
+
+})();
+</script>
+
   <div class="nkm-donslot"></div>
   <div class="nkm-nextslot"></div>
 </section>
